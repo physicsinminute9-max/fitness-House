@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitConnect LK – Find Your Perfect Fitness Coach in Sri Lanka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal: #00A37A;
+            --teal-light: #E6F7F2;
+            --teal-dark: #007A5C;
+            --bg: #FFFFFF;
+            --bg-soft: #F8FAFC;
+            --text: #0F172A;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --border-light: #EEF2F7;
+            --shadow-sm: 0 4px 14px rgba(2, 6, 23, 0.04);
+            --shadow-md: 0 10px 30px rgba(2, 6, 23, 0.08);
+            --shadow-lg: 0 20px 40px rgba(2, 6, 23, 0.10);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+        img { max-width: 100%; display: block; }
+        button { font-family: inherit; }
+
+        /* Header */
+        .header {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+        }
+        .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { font-weight: 800; font-size: 24px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 6px; }
+        .logo-dot { width: 8px; height: 8px; background: var(--teal); border-radius: 50%; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { color: var(--muted); font-weight: 500; font-size: 15px; transition: .2s; text-decoration: none; }
+        .nav-links a:hover { color: var(--text); }
+        .nav-actions { display: flex; gap: 12px; align-items: center; }
+        .btn-ghost { padding: 9px 18px; border-radius: 10px; border: 1px solid var(--border); background: white; font-weight: 600; font-size: 14px; cursor: pointer; transition: .2s; }
+        .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+        /* Hero */
+        .hero { padding: 96px 0 40px; text-align: center; position: relative; overflow: hidden; }
+        .hero::before {
+            content: ''; position: absolute; inset: -20% 0 auto 0; height: 500px;
+            background: radial-gradient(600px circle at 50% 0%, rgba(0,163,122,0.08), transparent 70%);
+            pointer-events: none;
+        }
+        .hero h1 { font-size: clamp(38px, 6vw, 64px); font-weight: 800; letter-spacing: -1.8px; line-height: 1.05; margin-bottom: 16px; }
+        .hero h1 span { color: var(--teal); }
+        .sub-en { font-size: 18px; color: #334155; max-width: 640px; margin: 0 auto; }
+        .sub-si { font-size: 14px; color: var(--muted); margin-top: 8px; font-style: italic; }
+        .hero-cta { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--teal); color: white; padding: 14px 28px; border-radius: 12px;
+            font-weight: 600; font-size: 15px; border: none; cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0,163,122,0.25); transition: .2s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,163,122,0.3); background: var(--teal-dark); }
+        .btn-secondary {
+            background: white; color: var(--text); padding: 14px 28px; border-radius: 12px;
+            font-weight: 600; font-size: 15px; border: 1px solid var(--border); cursor: pointer; transition: .2s; text-decoration: none;
+        }
+        .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+        /* Search */
+        .search-section { background: var(--bg-soft); padding: 32px 0 56px; margin-top: 24px; }
+        .search-bar {
+            background: white; border: 1px solid var(--border); border-radius: 20px;
+            padding: 18px; display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 14px;
+            box-shadow: var(--shadow-sm); margin-top: -20px; position: relative; z-index: 10;
+        }
+        .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .6px; }
+        .field input, .field select {
+            width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+            font-size: 15px; background: #fff; outline: none; transition: .2s;
+        }
+        .field input:focus, .field select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-light); }
+        .search-btn { align-self: end; padding: 12px 24px; height: 46px; }
+
+        /* Sections */
+        section { padding: 80px 0; }
+        .section-head { text-align: center; margin-bottom: 48px; }
+        .section-head h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 800; letter-spacing: -0.8px; }
+        .section-head p { color: var(--muted); margin-top: 6px; font-size: 15px; }
+
+        /* Coach Grid */
+        #coaches { background: white; }
+        .coach-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .coach-card {
+            background: white; border: 1px solid var(--border-light); border-radius: 24px;
+            overflow: hidden; cursor: pointer; transition: all .3s ease; position: relative;
+        }
+        .coach-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--border); }
+        .coach-photo { aspect-ratio: 4/3.2; overflow: hidden; background: var(--bg-soft); position: relative; }
+        .coach-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+        .coach-card:hover .coach-photo img { transform: scale(1.07); }
+        .badge-rank {
+            position: absolute; top: 12px; right: 12px; padding: 6px 10px; border-radius: 999px;
+            font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+            backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3);
+        }
+        .badge-rank.elite { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+        .badge-rank.gold { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+        .badge-rank.top { background: var(--teal-light); color: var(--teal-dark); border-color: #99F6E4; }
+        .badge-rank.rising { background: #EEF2FF; color: #4338CA; border-color: #C7D2FE; }
+        .badge-rank.silver { background: #F8FAFC; color: #475569; border-color: #E2E8F0; }
+        .coach-body { padding: 18px; }
+        .coach-name { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+        .coach-name h3 { font-size: 17px; font-weight: 700; line-height: 1.3; }
+        .rating { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: #1e293b; flex-shrink: 0; }
+        .rating svg { width: 14px; height: 14px; fill: #F59E0B; }
+        .location { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+        .location svg { width: 14px; height: 14px; stroke: currentColor; }
+        .coach-meta { display: flex; gap: 14px; padding-top: 12px; border-top: 1px solid var(--border-light); }
+        .meta-item { font-size: 12px; }
+        .meta-item strong { display: block; font-size: 14px; font-weight: 700; color: var(--text); }
+        .meta-item span { color: var(--muted); }
+        .specialty-tag {
+            display: inline-flex; align-items: center; gap: 6px; background: var(--bg-soft);
+            color: #334155; padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+            margin-top: 12px;
+        }
+
+        /* How it works */
+        .how { background: var(--bg-soft); }
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px; }
+        .step {
+            background: white; border: 1px solid var(--border); border-radius: 24px; padding: 36px 28px;
+            text-align: center; transition: .3s;
+        }
+        .step:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .step-icon {
+            width: 64px; height: 64px; margin: 0 auto 20px; background: var(--teal-light);
+            color: var(--teal); border-radius: 18px; display: grid; place-items: center;
+        }
+        .step-icon svg { width: 28px; height: 28px; stroke: currentColor; stroke-width: 2; }
+        .step h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+        .step p { color: #475569; font-size: 15px; line-height: 1.5; }
+        .step .si { font-size: 13px; color: var(--muted); margin-top: 6px; font-style: italic; }
+        .step-num { font-size: 12px; font-weight: 800; color: var(--teal); background: var(--teal-light); display: inline-block; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+
+        /* Join */
+        .join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+        .join-card { border-radius: 28px; padding: 48px 40px; position: relative; overflow: hidden; border: 1px solid; }
+        .join-card.trainee { background: linear-gradient(180deg, #ffffff, #F8FAFC); border-color: var(--border); }
+        .join-card.coach { background: #0F172A; color: white; border-color: #0F172A; }
+        .join-card::after {
+            content: ''; position: absolute; right: -40px; bottom: -40px; width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(0,163,122,0.15), transparent 70%); border-radius: 50%;
+        }
+        .join-card h3 { font-size: 28px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.5px; }
+        .join-card p { font-size: 16px; line-height: 1.5; max-width: 360px; }
+        .join-card.trainee p { color: #475569; }
+        .join-card.coach p { color: #CBD5E1; }
+        .join-card .si { font-size: 14px; margin-top: 6px; opacity: 0.8; font-style: italic; }
+        .join-cta { margin-top: 28px; }
+        .join-card.coach .btn-primary { background: white; color: #0F172A; box-shadow: none; }
+        .join-card.coach .btn-primary:hover { background: #F1F5F9; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(2,6,23,0.65); backdrop-filter: blur(8px);
+            display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: white; width: 100%; max-width: 980px; max-height: 92vh; border-radius: 28px;
+            overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            animation: modalIn .3s ease;
+        }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .modal-close {
+            position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%;
+            background: white; border: 1px solid var(--border); font-size: 22px; cursor: pointer;
+            display: grid; place-items: center; z-index: 10; transition: .2s; color: #64748b;
+        }
+        .modal-close:hover { background: #F8FAFC; color: var(--text); transform: rotate(90deg); }
+        .modal-header { display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding: 32px; border-bottom: 1px solid var(--border-light); position: relative; }
+        .modal-photo { width: 100%; aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: var(--bg-soft); }
+        .modal-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-info h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .modal-badge { font-size: 11px; padding: 5px 10px; border-radius: 999px; font-weight: 700; text-transform: uppercase; }
+        .modal-meta { display: flex; flex-wrap: wrap; gap: 18px; margin: 14px 0 16px; color: #475569; font-size: 14px; }
+        .modal-meta div { display: flex; align-items: center; gap: 6px; }
+        .modal-meta svg { width: 16px; height: 16px; stroke: currentColor; }
+        .modal-specialties { display: flex; flex-wrap: wrap; gap: 8px; }
+        .modal-tag { background: var(--bg-soft); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #334155; }
+
+        .tabs { display: flex; gap: 4px; padding: 0 32px; border-bottom: 1px solid var(--border-light); background: #FCFDFE; overflow-x: auto; }
+        .tab { padding: 16px 18px; background: none; border: none; font-weight: 600; font-size: 14px; color: var(--muted); cursor: pointer; border-bottom: 2.5px solid transparent; white-space: nowrap; transition: .2s; }
+        .tab.active { color: var(--teal); border-color: var(--teal); }
+        .tab-content { padding: 32px; overflow-y: auto; flex: 1; }
+        .tab-pane { display: none; animation: fadeIn .3s; }
+        .tab-pane.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 36px; }
+        .about-section h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+        .about-section p { color: #475569; font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+        .cert-list { list-style: none; }
+        .cert-list li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-light); font-size: 14px; }
+        .cert-list li:last-child { border: none; }
+        .cert-list svg { width: 18px; height: 18px; color: var(--teal); flex-shrink: 0; }
+
+        .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .work-item { aspect-ratio: 4/5; border-radius: 16px; overflow: hidden; background: var(--bg-soft); position: relative; }
+        .work-item img { width: 100%; height: 100%; object-fit: cover; transition: .4s; }
+        .work-item:hover img { transform: scale(1.05); }
+
+        .reviews-list { display: flex; flex-direction: column; gap: 16px; }
+        .review { border: 1px solid var(--border-light); border-radius: 16px; padding: 20px; background: #FCFDFE; }
+        .review-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .review-author { font-weight: 700; font-size: 15px; }
+        .review-date { font-size: 12px; color: var(--muted); }
+        .review-stars { display: flex; gap: 2px; margin-bottom: 8px; }
+        .review-stars svg { width: 14px; height: 14px; fill: #F59E0B; }
+        .review-text { font-size: 14px; color: #334155; line-height: 1.6; }
+
+        .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .plan {
+            border: 1.5px solid var(--border); border-radius: 20px; padding: 24px; background: white;
+            transition: .2s; position: relative;
+        }
+        .plan.featured { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-light); transform: translateY(-4px); }
+        .plan-badge { position: absolute; top: -10px; right: 16px; background: var(--teal); color: white; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+        .plan h4 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+        .plan-desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+        .plan-price { font-size: 32px; font-weight: 800; color: var(--text); line-height: 1; }
+        .plan-price span { font-size: 13px; font-weight: 500; color: var(--muted); }
+        .plan-features { list-style: none; margin: 18px 0 22px; }
+        .plan-features li { display: flex; gap: 8px; font-size: 14px; padding: 7px 0; color: #334155; }
+        .plan-features svg { width: 16px; height: 16px; color: var(--teal); flex-shrink: 0; margin-top: 2px; }
+        .plan-btn { width: 100%; justify-content: center; }
+
+        footer { border-top: 1px solid var(--border-light); padding: 40px 0; text-align: center; background: var(--bg-soft); color: var(--muted); font-size: 14px; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .coach-grid { grid-template-columns: repeat(3, 1fr); }
+            .plans-grid { grid-template-columns: 1fr; }
+            .plan.featured { transform: none; }
+        }
+        @media (max-width: 860px) {
+            .search-bar { grid-template-columns: 1fr 1fr; }
+            .search-btn { grid-column: span 2; }
+            .steps { grid-template-columns: 1fr; }
+            .join-grid { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+            .modal-header { grid-template-columns: 140px 1fr; gap: 20px; padding: 24px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .coach-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            section { padding: 64px 0; }
+            .hero { padding: 64px 0 30px; }
+        }
+        @media (max-width: 560px) {
+            .coach-grid { grid-template-columns: 1fr; }
+            .search-bar { grid-template-columns: 1fr; padding: 14px; }
+            .search-btn { grid-column: 1; }
+            .modal-header { grid-template-columns: 1fr; text-align: center; }
+            .modal-photo { width: 140px; margin: 0 auto; }
+            .modal-info h2 { justify-content: center; }
+            .modal-meta { justify-content: center; }
+            .modal-specialties { justify-content: center; }
+            .work-grid { grid-template-columns: repeat(2, 1fr); }
+            .tab-content { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container nav">
+            <div class="logo">FitConnect <span class="logo-dot"></span> LK</div>
+            <nav class="nav-links">
+                <a href="#coaches">Coaches</a>
+                <a href="#how">How It Works</a>
+                <a href="#join">Join</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn-ghost">Sign In</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Find Your Perfect <span>Fitness Coach</span></h1>
+                <p class="sub-en">Sri Lanka's trusted marketplace for certified personal trainers</p>
+                <p class="sub-si">Obaṭa galapena Fitness Coach kenek hoyaganna – Gym, Yoga, Weight Loss & more</p>
+                <div class="hero-cta">
+                    <a href="#coaches" class="btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        Browse Coaches
+                    </a>
+                    <a href="#join" class="btn-secondary">Become a Coach</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <div class="container">
+                <div class="search-bar">
+                    <div class="field">
+                        <label>Search / Hoyanna</label>
+                        <input type="text" id="searchName" placeholder="Coach name or keyword...">
+                    </div>
+                    <div class="field">
+                        <label>Location</label>
+                        <select id="filterLocation">
+                            <option value="">All Sri Lanka</option>
+                            <option>Colombo</option>
+                            <option>Kandy</option>
+                            <option>Galle</option>
+                            <option>Negombo</option>
+                            <option>Online</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Specialty / Visheshaya</label>
+                        <select id="filterSpecialty">
+                            <option value="">All Specialties</option>
+                            <option>Weight Loss</option>
+                            <option>Strength Training</option>
+                            <option>Yoga & Pilates</option>
+                            <option>Boxing</option>
+                            <option>Sports Performance</option>
+                            <option>Postpartum</option>
+                            <option>Rehab & Mobility</option>
+                            <option>HIIT</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary search-btn" id="searchBtn">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="coaches">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Top Rated Coaches</h2>
+                    <p>Hondama coachesla – verified & reviewed / Thahavuru karapu</p>
+                </div>
+                <div class="coach-grid" id="coachGrid"></div>
+            </div>
+        </section>
+
+        <section id="how" class="how">
+            <div class="container">
+                <div class="section-head">
+                    <h2>How It Works</h2>
+                    <p>Kohomada wada karanne – 3 simple steps</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">01</div>
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.3" stroke="currentColor" stroke-width="2"/></svg>
+                        </div>
+                        <h3>Search & Filter</h3>
+                        <p>Find coaches by location, specialty, and rating. Compare profiles easily.</p>
+                        <p class="si">Hoyala filter karanna</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">02</div>
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/></svg>
+                        </div>
+                        <h3>Compare & Connect</h3>
+                        <p>View before/afters, reviews, and plans. Message for free consultation.</p>
+                        <p class="si">Sansandaya karala connect wenna</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">03</div>
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 6.5h11l.5 11.5a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2L6.5 6.5z" stroke="currentColor" stroke-width="2"/><path d="M9 6.5V4a3 3 0 0 1 6 0v2.5" stroke="currentColor" stroke-width="2"/></svg>
+                        </div>
+                        <h3>Train & Transform</h3>
+                        <p>Book sessions, track progress, and achieve your goals with expert guidance.</p>
+                        <p class="si">Puhunu wela transform wenna</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="join">
+            <div class="container">
+                <div class="join-grid">
+                    <div class="join-card trainee">
+                        <h3>Start Your Journey</h3>
+                        <p>Ready to transform? Find a certified coach who matches your goals, schedule, and budget.</p>
+                        <p class="si">Obage gaman arambhanna – ada indanma</p>
+                        <div class="join-cta">
+                            <a href="#coaches" class="btn-primary">Find a Coach</a>
+                        </div>
+                    </div>
+                    <div class="join-card coach">
+                        <h3>Grow Your Business</h3>
+                        <p>Are you a certified trainer? Join 500+ coaches getting clients across Sri Lanka.</p>
+                        <p class="si">Coach kenekda? Api ekka join wenna</p>
+                        <div class="join-cta">
+                            <button class="btn-primary">Apply as Coach</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            © 2025 FitConnect LK – Made with ❤️ in Sri Lanka · Terms · Privacy
+        </div>
+    </footer>
+
+    <!-- Profile Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">×</button>
+            <div class="modal-header" id="modalHeader"></div>
+            <div class="tabs">
+                <button class="tab active" data-tab="about">About</button>
+                <button class="tab" data-tab="work">Work</button>
+                <button class="tab" data-tab="reviews">Reviews</button>
+                <button class="tab" data-tab="plans">Plans & Pricing</button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab-about"></div>
+                <div class="tab-pane" id="tab-work"></div>
+                <div class="tab-pane" id="tab-reviews"></div>
+                <div class="tab-pane" id="tab-plans"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+const workImages = [
+    "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1604480133435-25b86862d276?w=600&q=80&auto=format&fit=crop"
+];
+
+const coaches = [
+    {
+        id: 1, name: "Nimal Perera", location: "Colombo", specialty: "Strength Training", specialty_si: "Shakthi",
+        experience: 8, clients: 124, rating: 4.9, reviews: 134, rank: "Elite", rankClass: "elite",
+        photo: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80&auto=format&fit=crop",
+        bio: "Certified strength & conditioning coach with 8+ years training athletes and beginners. Specialized in powerlifting, hypertrophy, and functional strength. Training studio in Colombo 07. / Colombo wala prashidda strength coach kenek. Form saha injury prevention walata godak focus karanawa.",
+        certs: ["NSCA-CSCS", "ACE CPT", "Precision Nutrition L1"],
+        langs: ["English", "Sinhala"],
+        plans: [{name:"Foundation", price:12900, desc:"2x week", features:["Custom workout plan","Form checks via video","WhatsApp support"]},{name:"Pro", price:18900, desc:"3x week", features:["Everything in Foundation","Nutrition guidance","Weekly check-ins","Supplement advice"],featured:true},{name:"Elite", price:26900, desc:"5x week", features:["1-on-1 sessions","Fully custom meal plan","24/7 support","Monthly DEXA scan"]} ],
+        reviewsList: [
+            {name:"Sachintha M.", date:"2 weeks ago", rating:5, text:"Nimal aiya transformed my physique. Gained 6kg lean muscle in 4 months. Very detail-oriented with form."},
+            {name:"Dineth R.", date:"1 month ago", rating:5, text:"Best strength coach in Colombo. Program eka maru. Never felt stronger."},
+            {name:"Amaya K.", date:"3 months ago", rating:5, text:"Professional, punctual and knowledgeable. Helped me hit my first 100kg squat!"}
+        ]
+    },
+    {
+        id: 2, name: "Anjali Fernando", location: "Kandy", specialty: "Weight Loss", specialty_si: "Bara Adukarana",
+        experience: 5, clients: 96, rating: 4.8, reviews: 98, rank: "Gold", rankClass: "gold",
+        photo: "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&q=80&auto=format&fit=crop",
+        bio: "Women's health & weight loss specialist. I help busy professionals lose fat sustainably without crash diets. Holistic approach with mindset coaching. / Kandy wala inna weight loss coach. Crash diet nathuwa lassanata bara adu karanna help karanawa.",
+        certs: ["NASM CPT", "Women's Fitness Specialist", "Yoga Alliance RYT-200"],
+        langs: ["English", "Sinhala", "Tamil"],
+        plans: [{name:"Kickstart", price:9900, desc:"Online only", features:["Meal plan","3 workouts/week","Daily habit tracking"]},{name:"Transform", price:15500, desc:"Most popular", features:["4 workouts/week","Video calls","Recipe book"],featured:true},{name:"Premium", price:22500, desc:"In-person", features:["Gym sessions Kandy","Unlimited messaging","Mindset coaching"]} ],
+        reviewsList: [
+            {name:"Tharushi P.", date:"3 weeks ago", rating:5, text:"Lost 12kg in 5 months! Anjali miss is so supportive. Never felt hungry."},
+            {name:"Nimali S.", date:"2 months ago", rating:5, text:"Finally a sustainable plan. No yo-yo. Thank you!"},
+            {name:"Ruwan", date:"4 months ago", rating:4, text:"Great nutrition knowledge. Workouts are challenging but doable."}
+        ]
+    },
+    {
+        id: 3, name: "Kasun Silva", location: "Colombo", specialty: "Boxing", specialty_si: "Boxing",
+        experience: 6, clients: 84, rating: 4.9, reviews: 76, rank: "Top Rated", rankClass: "top",
+        photo: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80&auto=format&fit=crop",
+        bio: "Former national boxer, now coaching boxing for fitness, self-defense, and competition. All levels welcome. Train at my private studio in Colombo 05. / National boxer kenek. Fitness walata hoda boxing classes.",
+        certs: ["AIBA Certified Coach", "Boxing Level 3", "First Aid"],
+        langs: ["English", "Sinhala"],
+        plans: [{name:"BoxFit", price:11000, desc:"Group class", features:["3 classes/week","Gloves provided","Cardio + technique"]},{name:"1-on-1", price:19500, desc:"Private", features:["Personal pads","Custom program","Fight prep"],featured:true},{name:"Competitor", price:28000, desc:"Pro", features:["Daily training","Sparring","Diet plan"]} ],
+        reviewsList: [
+            {name:"Kavindu", date:"1 week ago", rating:5, text:"Kasun aiya is a beast! Best boxing coach. Lost fat and gained confidence."},
+            {name:"Yasitha", date:"1 month ago", rating:5, text:"Training eka godak fun. Stress adu wenawa."},
+            {name:"Dilshan", date:"2 months ago", rating:5, text:"Perfect technique coaching. Worth every rupee."}
+        ]
+    },
+    {
+        id: 4, name: "Dilshani Jayasuriya", location: "Galle", specialty: "Yoga & Pilates", specialty_si: "Yoga",
+        experience: 7, clients: 152, rating: 5.0, reviews: 201, rank: "Elite", rankClass: "elite",
+        photo: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80&auto=format&fit=crop",
+        bio: "Yoga Alliance E-RYT 500 instructor. Specializing in vinyasa, yin, prenatal yoga and mobility. Beachfront studio in Galle + online. / Galle wala yoga teacher. Mindfulness saha flexibility walata godak honda.",
+        certs: ["E-RYT 500", "Prenatal Yoga", "Meditation Teacher"],
+        langs: ["English", "Sinhala"],
+        plans: [{name:"Online Flow", price:8500, desc:"Live classes", features:["5 classes/week","Recordings","Community"]},{name:"Studio", price:14000, desc:"Galle", features:["Unlimited studio","Mat provided","Workshops"],featured:true},{name:"Private", price:20000, desc:"1-on-1", features:["Personalized practice","Injury rehab","Home visits"]} ],
+        reviewsList: [
+            {name:"Emma L.", date:"5 days ago", rating:5, text:"Dilshani is magic. My back pain gone after 3 weeks of yoga."},
+            {name:"Sanduni", date:"3 weeks ago", rating:5, text:"Best yoga teacher in south coast. Very calming voice."},
+            {name:"Chathu", date:"2 months ago", rating:5, text:"Prenatal classes saved me. Highly recommend!"},
+        ]
+    },
+    {
+        id: 5, name: "Ravindu Mendis", location: "Online", specialty: "Sports Performance", specialty_si: "Sports",
+        experience: 4, clients: 63, rating: 4.7, reviews: 52, rank: "Rising Star", rankClass: "rising",
+        photo: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=80&auto=format&fit=crop",
+        bio: "Performance coach for cricket, rugby and athletics. Speed, agility & strength programs used by school and club players. Fully online coaching with video analysis. / Online cricket saha rugby fitness coach.",
+        certs: ["CSCS", "Exos Performance", "Sports Science BSc"],
+        langs: ["English"],
+        plans: [{name:"Athlete Base", price:10500, desc:"Online", features:["Custom S&C plan","Video analysis","Monthly call"]},{name:"Pro Athlete", price:16900, desc:"Full support", features:["Weekly adjustments","Nutrition for sport","Recovery plan"],featured:true},{name:"Team Package", price:35000, desc:"Up to 5 players", features:["Group programming","Team dashboard"]} ],
+        reviewsList: [
+            {name:"Lahiru (Cricket)", date:"2 weeks ago", rating:5, text:"My sprint time dropped 0.3s. Science based training works!"},
+            {name:"Janith", date:"1 month ago", rating:4, text:"Good online coach. Very responsive on WhatsApp."},
+        ]
+    },
+    {
+        id: 6, name: "Tharushi Perera", location: "Negombo", specialty: "Postpartum", specialty_si: "Postpartum",
+        experience: 5, clients: 112, rating: 4.9, reviews: 118, rank: "Gold", rankClass: "gold",
+        photo: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80&auto=format&fit=crop",
+        bio: "Certified pre & postnatal trainer. Helping moms rebuild core strength safely, close diastasis recti, and regain confidence. Home visits in Negombo/Katunayake. / Ammalata postpartum fitness walata wisheasha.",
+        certs: ["Pre/Postnatal Certified", "Diastasis Recti Specialist", "NASM CPT"],
+        langs: ["English", "Sinhala"],
+        plans: [{name:"Core Restore", price:12000, desc:"6 weeks", features:["Safe core program","Pelvic floor","At home"]},{name:"Mom Strong", price:17500, desc:"12 weeks", features:["Personal visits","Nutrition","Baby-friendly"],featured:true},{name:"Complete", price:24000, desc:"6 months", features:["Full transformation","Partner support"]} ],
+        reviewsList: [
+            {name:"Nadeesha", date:"1 month ago", rating:5, text:"6 months postpartum and I feel stronger than before. Tharushi understands moms."},
+            {name:"Ishara", date:"2 months ago", rating:5, text:"Diastasis closed! So grateful."},
+        ]
+    },
+    {
+        id: 7, name: "Ayesh Bandara", location: "Colombo", specialty: "Rehab & Mobility", specialty_si: "Rehab",
+        experience: 9, clients: 203, rating: 4.8, reviews: 187, rank: "Top Rated", rankClass: "top",
+        photo: "https://images.unsplash.com/photo-1567013127542-490d757e51cd?w=800&q=80&auto=format&fit=crop",
+        bio: "Physiotherapist turned strength coach. I fix painful backs, knees, and shoulders. Corrective exercise and mobility for long-term health. / Physio background eka thiyana coach. Pain thiyana ayata godak honda.",
+        certs: ["BSc Physiotherapy", "FMS Level 2", "McGill Method"],
+        langs: ["English", "Sinhala", "Tamil"],
+        plans: [{name:"Pain Free", price:15000, desc:"Assessment + plan", features:["Full assessment","Corrective program","4 weeks"]},{name:"Rebuild", price:22000, desc:"8 weeks", features:["1-on-1 sessions","Mobility app","Progress reports"],featured:true},{name:"Performance", price:30000, desc:"Return to sport", features:["Advanced rehab","Strength building"]} ],
+        reviewsList: [
+            {name:"Dr. Perera", date:"3 weeks ago", rating:5, text:"Fixed my 5-year back pain in 2 months. Life changing."),
+            {name:"Saman", date:"2 months ago", rating:5, text:"Professional and very knowledgeable. Not just a gym bro."},
+        ]
+    },
+    {
+        id: 8, name: "Shanice Rodrigo", location: "Kandy", specialty: "HIIT", specialty_si: "HIIT",
+        experience: 3, clients: 71, rating: 4.6, reviews: 64, rank: "Silver", rankClass: "silver",
+        photo: "https://images.unsplash.com/photo-1604480133435-25b86862d276?w=800&q=80&auto=format&fit=crop",
+        bio: "HIIT and conditioning coach for fat loss. Fast, effective 30-45 min workouts for busy people. Outdoor bootcamps in Kandy. Energy is contagious! / HIIT workouts walata hoda. Ikmanin fat burn karanna.",
+        certs: ["ACE Group Fitness", "HIIT Certified", "Nutrition Coach"],
+        langs: ["English", "Sinhala"],
+        plans: [{name:"Bootcamp", price:8000, desc:"Group", features:["3 sessions/week","Outdoor Kandy","Fun community"]},{name:"HIIT Online", price:11500, desc:"Home", features:["Daily workouts","No equipment","Meal guide"],featured:true},{name:"1-on-1 Shred", price:18500, desc:"Private", features:["Custom HIIT","Accountability"]} ],
+        reviewsList: [
+            {name:"Kasuni", date:"2 weeks ago", rating:5, text:"Shanice is fire! Workouts are hard but 30 mins only. Lost 4kg."},
+            {name:"Dulan", date:"1 month ago", rating:4, text:"Good energy. Bootcamp eka fun."},
+        ]
+    }
+];
+
+const grid = document.getElementById('coachGrid');
+const searchInput = document.getElementById('searchName');
+const locationFilter = document.getElementById('filterLocation');
+const specialtyFilter = document.getElementById('filterSpecialty');
+
+function renderCoaches(list) {
+    grid.innerHTML = list.map(c => `
+        <div class="coach-card" data-id="${c.id}">
+            <div class="coach-photo">
+                <img src="${c.photo}" alt="${c.name}" loading="lazy">
+                <div class="badge-rank ${c.rankClass}">${c.rank}</div>
+            </div>
+            <div class="coach-body">
+                <div class="coach-name">
+                    <h3>${c.name}</h3>
+                    <div class="rating">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        ${c.rating}
+                    </div>
+                </div>
+                <div class="location">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 0 1115 0z"/></svg>
+                    ${c.location}
+                </div>
+                <div class="coach-meta">
+                    <div class="meta-item"><strong>${c.experience}+ yrs</strong><span>Experience</span></div>
+                    <div class="meta-item"><strong>${c.clients}+</strong><span>Clients</span></div>
+                    <div class="meta-item"><strong>${c.reviews}</strong><span>Reviews</span></div>
+                </div>
+                <div class="specialty-tag">${c.specialty}</div>
+            </div>
+        </div>
+    `).join('');
+    document.querySelectorAll('.coach-card').forEach(card => {
+        card.addEventListener('click', () => openModal(parseInt(card.dataset.id)));
+    });
+}
+
+function filterCoaches() {
+    const q = searchInput.value.toLowerCase();
+    const loc = locationFilter.value;
+    const spec = specialtyFilter.value;
+    const filtered = coaches.filter(c => {
+        const matchesQ = !q || c.name.toLowerCase().includes(q) || c.specialty.toLowerCase().includes(q);
+        const matchesLoc = !loc || c.location === loc;
+        const matchesSpec = !spec || c.specialty === spec;
+        return matchesQ && matchesLoc && matchesSpec;
+    });
+    renderCoaches(filtered);
+}
+
+searchInput.addEventListener('input', filterCoaches);
+locationFilter.addEventListener('change', filterCoaches);
+specialtyFilter.addEventListener('change', filterCoaches);
+document.getElementById('searchBtn').addEventListener('click', filterCoaches);
+
+renderCoaches(coaches);
+
+// Modal
+const modal = document.getElementById('modal');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(id) {
+    const c = coaches.find(x => x.id === id);
+    if (!c) return;
+    
+    document.getElementById('modalHeader').innerHTML = `
+        <div class="modal-photo"><img src="${c.photo}" alt="${c.name}"></div>
+        <div class="modal-info">
+            <h2>${c.name} <span class="modal-badge badge-rank ${c.rankClass}">${c.rank}</span></h2>
+            <div class="modal-meta">
+                <div><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg> ${c.location}</div>
+                <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> ${c.rating} (${c.reviews} reviews)</div>
+                <div><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> ${c.experience}+ years</div>
+                <div><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.51 3.199l-.51-.001M12 12.75h.008v.008H12v-.008z"/></svg> ${c.clients}+ clients</div>
+            </div>
+            <div class="modal-specialties">
+                <span class="modal-tag">${c.specialty}</span>
+                <span class="modal-tag">${c.specialty_si}</span>
+                ${c.langs.map(l => `<span class="modal-tag">${l}</span>`).join('')}
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('tab-about').innerHTML = `
+        <div class="about-grid">
+            <div class="about-section">
+                <h4>About ${c.name.split(' ')[0]}</h4>
+                <p>${c.bio}</p>
+                <h4>Approach / Kramaya</h4>
+                <p>I believe in sustainable results through education, consistency, and personalized programming. No fads, just science-backed methods that fit your lifestyle in Sri Lanka.</p>
+            </div>
+            <div class="about-section">
+                <h4>Certifications</h4>
+                <ul class="cert-list">
+                    ${c.certs.map(cert => `<li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> ${cert}</li>`).join('')}
+                </ul>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('tab-work').innerHTML = `
+        <div style="margin-bottom: 16px;">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">Client Transformations</h4>
+            <p style="color: var(--muted); font-size: 14px;">Real results from real clients. / Sathya prathipala</p>
+        </div>
+        <div class="work-grid">
+            ${workImages.map(img => `<div class="work-item"><img src="${img}" alt="Transformation" loading="lazy"></div>`).join('')}
+        </div>
+    `;
+    
+    document.getElementById('tab-reviews').innerHTML = `
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+            <div style="font-size: 36px; font-weight: 800;">${c.rating}</div>
+            <div>
+                <div style="display: flex; gap: 2px; margin-bottom: 4px;">
+                    ${Array(5).fill(0).map(() => `<svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`).join('')}
+                </div>
+                <div style="font-size: 13px; color: var(--muted);">Based on ${c.reviews} reviews</div>
+            </div>
+        </div>
+        <div class="reviews-list">
+            ${c.reviewsList.map(r => `
+                <div class="review">
+                    <div class="review-head">
+                        <div class="review-author">${r.name}</div>
+                        <div class="review-date">${r.date}</div>
+                    </div>
+                    <div class="review-stars">
+                        ${Array(r.rating).fill(0).map(() => `<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`).join('')}
+                    </div>
+                    <div class="review-text">${r.text}</div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+    
+    document.getElementById('tab-plans').innerHTML = `
+        <div style="margin-bottom: 20px;">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">Training Plans – Pricing only shown here</h4>
+            <p style="color: var(--muted); font-size: 14px;">All plans include free initial consultation. / Mulika saakachchawa now</p>
+        </div>
+        <div class="plans-grid">
+            ${c.plans.map(p => `
+                <div class="plan ${p.featured ? 'featured' : ''}">
+                    ${p.featured ? '<div class="plan-badge">Popular</div>' : ''}
+                    <h4>${p.name}</h4>
+                    <div class="plan-desc">${p.desc}</div>
+                    <div class="plan-price">Rs. ${p.price.toLocaleString()}<span>/month</span></div>
+                    <ul class="plan-features">
+                        ${p.features.map(f => `<li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> ${f}</li>`).join('')}
+                    </ul>
+                    <button class="btn-primary plan-btn">Choose Plan</button>
+                </div>
+            `).join('')}
+        </div>
+    `;
+    
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('active')) closeModal(); });
+
+// Tabs
+document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+});
+</script>
+</body>
+</html>
